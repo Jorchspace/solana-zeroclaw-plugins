@@ -1,0 +1,28 @@
+[package]
+name = "solana-wasm-client"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Pure-Rust, wasm32-wasip2-friendly Solana toolkit: base58, Borsh types, JSON-RPC client, transaction construction. Zero solana-sdk dependency."
+publish = false
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+
+[target.'cfg(target_family = "wasm")'.dependencies]
+waki = { version = "0.5.1", features = ["json"] }
+
+[dev-dependencies]
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+codegen-units = 1
+
+[workspace]
